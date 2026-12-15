@@ -1,0 +1,169 @@
+{
+  "observed_at": "2026-12-15T07:21:43.112Z",
+  "version": "0.1.6",
+  "mm_config_version": 28,
+  "markets": [
+    {
+      "market": "spot",
+      "symbol": "XAUTUSDT",
+      "LEVELS": 60,
+      "MAX_ORDERS": 130,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 28,
+      "PRICE_DP": 2,
+      "SIZE_DP": 4
+    },
+    {
+      "market": "spot",
+      "symbol": "TSLAUSDT",
+      "LEVELS": 60,
+      "MAX_ORDERS": 130,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 28,
+      "PRICE_DP": 2,
+      "SIZE_DP": 3
+    },
+    {
+      "market": "spot",
+      "symbol": "SOLUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 100,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "SIZE_DP": 3
+    },
+    {
+      "market": "spot",
+      "symbol": "NVDAUSDT",
+      "LEVELS": 60,
+      "MAX_ORDERS": 130,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 28,
+      "PRICE_DP": 2,
+      "SIZE_DP": 3
+    },
+    {
+      "market": "spot",
+      "symbol": "ETHUSDT",
+      "LEVELS": 70,
+      "MAX_ORDERS": 150,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 32,
+      "PRICE_DP": 2,
+      "SIZE_DP": 4
+    },
+    {
+      "market": "spot",
+      "symbol": "BTCUSDT",
+      "LEVELS": 80,
+      "MAX_ORDERS": 170,
+      "REFRESH_MS": 1200,
+      "MAX_ACTIONS": 40,
+      "PRICE_DP": 2,
+      "SIZE_DP": 5
+    },
+    {
+      "market": "spot",
+      "symbol": "BNBUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 100,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "SIZE_DP": 3
+    },
+    {
+      "market": "spot",
+      "symbol": "1MBABYDOGEUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 100,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 8,
+      "SIZE_DP": 0
+    },
+    {
+      "market": "spot",
+      "symbol": "1000VRAUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 100,
+      "REFRESH_MS": 3000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 6,
+      "SIZE_DP": 0
+    },
+    {
+      "market": "perp",
+      "symbol": "XAUTUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 80,
+      "REFRESH_MS": 4000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "MULTIPLIER": "0.001",
+      "ACTIONS_PER_MIN": 120,
+      "ACTION_BURST": 40
+    },
+    {
+      "market": "perp",
+      "symbol": "TSLAUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 80,
+      "REFRESH_MS": 4000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "MULTIPLIER": "0.01",
+      "ACTIONS_PER_MIN": 120,
+      "ACTION_BURST": 40
+    },
+    {
+      "market": "perp",
+      "symbol": "NVDAUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 80,
+      "REFRESH_MS": 4000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "MULTIPLIER": "0.01",
+      "ACTIONS_PER_MIN": 120,
+      "ACTION_BURST": 40
+    },
+    {
+      "market": "perp",
+      "symbol": "ETHUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 80,
+      "REFRESH_MS": 4000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "MULTIPLIER": "0.001",
+      "ACTIONS_PER_MIN": 120,
+      "ACTION_BURST": 40
+    },
+    {
+      "market": "perp",
+      "symbol": "BTCUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 100,
+      "REFRESH_MS": 1600,
+      "MAX_ACTIONS": 40,
+      "PRICE_DP": 1,
+      "MULTIPLIER": "0.0001",
+      "ACTIONS_PER_MIN": 120,
+      "ACTION_BURST": 40
+    },
+    {
+      "market": "perp",
+      "symbol": "BNBUSDT",
+      "LEVELS": 40,
+      "MAX_ORDERS": 80,
+      "REFRESH_MS": 4000,
+      "MAX_ACTIONS": 24,
+      "PRICE_DP": 2,
+      "MULTIPLIER": "0.01",
+      "ACTIONS_PER_MIN": 120,
+      "ACTION_BURST": 40
+    }
+  ]
+}

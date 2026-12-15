@@ -1,0 +1,140 @@
+{
+  "samples_per_market": 20,
+  "gateway_time": "2026-12-15T07:23:10Z",
+  "spot": {
+    "trading": [
+      "1000VRAUSDT",
+      "1MBABYDOGEUSDT",
+      "BNBUSDT",
+      "BTCUSDT",
+      "CCUSDT",
+      "ETHUSDT",
+      "NVDAUSDT",
+      "SOLUSDT",
+      "TSLAUSDT",
+      "XAUTUSDT",
+      "ZECUSDT"
+    ],
+    "btc_rules": {
+      "status": "TRADING",
+      "filters": [
+        {
+          "filterType": "PRICE_FILTER",
+          "maxPrice": "1000000",
+          "minPrice": "0.01",
+          "tickSize": "0.01"
+        },
+        {
+          "filterType": "LOT_SIZE",
+          "maxQty": "9000",
+          "minQty": "0.00001",
+          "stepSize": "0.00001"
+        },
+        {
+          "filterType": "MARKET_LOT_SIZE",
+          "maxQty": "100",
+          "minQty": "0.00001",
+          "stepSize": "0.00001"
+        },
+        {
+          "filterType": "LB_QUOTE_ORDER_QTY",
+          "minQuoteOrderQty": "1"
+        },
+        {
+          "applyMaxToMarket": false,
+          "applyMinToMarket": true,
+          "avgPriceMins": 0,
+          "filterType": "NOTIONAL",
+          "maxNotional": "9000000",
+          "minNotional": "5"
+        },
+        {
+          "askMultiplierDown": "0.8",
+          "askMultiplierUp": "2",
+          "avgPriceMins": 0,
+          "bidMultiplierDown": "0.5",
+          "bidMultiplierUp": "1.2",
+          "filterType": "PERCENT_PRICE_BY_SIDE"
+        },
+        {
+          "filterType": "MAX_NUM_ORDERS",
+          "maxNumOrders": 200
+        }
+      ]
+    },
+    "depth": {
+      "valid": 20,
+      "invalid_or_failed": 0,
+      "distinct_sequences": 19,
+      "p50_ms": 1496,
+      "p95_ms": 1706
+    },
+    "trades": {
+      "start": "2026-12-15T07:09:00Z",
+      "end_exclusive": "2026-12-15T07:24:00Z",
+      "rows": 1000,
+      "last_returned_trade": "2026-12-15T07:24:44Z",
+      "possibly_truncated": false,
+      "observed_count": 129,
+      "BTC": "1.67174",
+      "USDT": "73932.0203667"
+    }
+  },
+  "perpetual": {
+    "trading": [
+      "BNBUSDT",
+      "BTCUSDT",
+      "ETHUSDT",
+      "NVDAUSDT",
+      "TSLAUSDT",
+      "XAUTUSDT"
+    ],
+    "btc_rules": {
+      "status": "TRADING",
+      "contractSize": "0.0001",
+      "filters": [
+        {
+          "filterType": "PRICE_FILTER",
+          "maxPrice": "4529764",
+          "minPrice": "556.8",
+          "tickSize": "0.1"
+        },
+        {
+          "filterType": "LOT_SIZE",
+          "maxQty": "1000",
+          "minQty": "0.001",
+          "stepSize": "0.0001"
+        },
+        {
+          "filterType": "MARKET_LOT_SIZE",
+          "maxQty": "120",
+          "minQty": "0.001",
+          "stepSize": "0.0001"
+        },
+        {
+          "filterType": "MIN_NOTIONAL",
+          "notional": "50"
+        }
+      ]
+    },
+    "depth": {
+      "valid": 20,
+      "invalid_or_failed": 0,
+      "distinct_sequences": 20,
+      "p50_ms": 1563,
+      "p95_ms": 2443
+    },
+    "trades": {
+      "start": "2026-12-15T07:09:00Z",
+      "end_exclusive": "2026-12-15T07:24:00Z",
+      "rows": 1000,
+      "last_returned_trade": "2026-12-12T01:50:46Z",
+      "possibly_truncated": false,
+      "observed_count": 0,
+      "BTC": "0",
+      "USDT": "0"
+    }
+  },
+  "sample_start": "2026-12-15T07:23:14Z",
+  "sample_end": "2026-12-15T07:24:40Z"
+}
