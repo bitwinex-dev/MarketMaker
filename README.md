@@ -4,7 +4,7 @@ COINX 现货与 USDT 永续做市团队的公开协作仓库。用于核对接�
 
 **2026-12-15 核对结果**　当前内部机器人 0.1.6 使用经典现货 Open API 和永续 FAPI。做市参数版本 28。运行状态中有 9 个现货、6 个永续市场在双边报价。BTC 永续在本次 15 分钟样本中未观察到新成交，详情见[运行数据](docs/runtime.md)。
 
-**2026-12-17 接口更新**　按做市团队提出的需求先上线了四项，都已在线上实测：现货当前委托每页最多 1000 条且 `count` 为真实总数；现货下单可带 `clientOrderId` 和 `timeInForce`；现货可按 `client_order_id` 撤单；永续新增本方成交 `GET /fapi/v1/userTrades`。用法见[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 5 节。还没有的：现货和永续改单、现货只挂单 `postOnly`（传 `true` 会被拒绝）、冰山单。
+**2026-12-17 接口更新**　按做市团队提出的需求上线，都已在线上实测：现货当前委托每页最多 1000 条且 `count` 为真实总数；现货下单可带 `clientOrderId`、`timeInForce` 和只挂单 `postOnly`；现货可按 `client_order_id` 撤单；现货改单 `POST /api/amend_order`；永续改单 `PUT /fapi/v1/order`；永续本方成交 `GET /fapi/v1/userTrades`。改单是「撤旧单、挂新单」，新单有新的订单号。用法见[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 4、5 节。还没有的：冰山单。
 
 ## 五分钟开始
 

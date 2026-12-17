@@ -76,6 +76,7 @@ X-MBX-APIKEY: <key>
 | `POST /fapi/v1/order/test` | 与单笔下单相同 | 普通单通过网关校验返回 `{}`，不进入撮合。不能据此认定保证金充足、真实订单已成交。 |
 | `POST /fapi/v1/order` | 下表中的订单字段 | 返回订单对象。普通委托的 `NEW` 回执只代表受理。 |
 | `GET /fapi/v1/order` | `symbol` 加 `orderId` 或 `origClientOrderId` | 按原标识查询当前或历史订单，检查 `status`、`executedQty`、`avgPrice`。 |
+| `PUT /fapi/v1/order` | `symbol` 加 `orderId` 或 `origClientOrderId`（二选一），`price` 和 `quantity` 至少一个，可选 `newClientOrderId` | 改单，2026-12-17 起提供。一次请求里「校验新单 → 撤旧单 → 挂新单」：新单是一张新委托（新 `orderId`，重新排队），方向、持仓方向和 `timeInForce`（含 `GTX`）沿用旧单；`quantity` 是新总量，实际挂出的是总量减已成交。客户端订单号不会自动带到新单，要用就传 `newClientOrderId`。成功返回新订单并带 `replacedOrderId`。只能改未结束的限价单，否则 `-2013`；校验不过时原单不变；旧单已撤而新单被拒时返回 HTTP 400、`-2022`，带 `cancelledOrderId` 和 `replaceError`。 |
 | `DELETE /fapi/v1/order` | 同单笔查询 | 仅撤指定订单，撤单响应还需与最终状态核对。 |
 | `POST /fapi/v1/batchOrders` | `batchOrders` 为 1–10 个完整订单对象组成的 JSON 数组，序列化后作为一个查询参数编码 | 同序返回订单或错误对象，逐项独立执行。 |
 | `DELETE /fapi/v1/batchOrders` | `symbol` 加 `orderIdList` 或 `origClientOrderIdList`，数组长度 1–10 | 逐项处理，保留未返回项和未知项供回查。 |
