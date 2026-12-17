@@ -69,6 +69,7 @@ X-MBX-APIKEY: <key>
 
 | 方法和路径 | 参数 | 成功结果或用途 |
 | --- | --- | --- |
+| `GET /fapi/v1/userTrades` | `symbol` 必填；可选 `orderId`、`startTime`、`endTime`、`fromId`、`limit`（默认 500，最大 1000） | 本账户的逐笔成交，按成交 ID 升序。2026-12-17 起提供，见第 5 节。 |
 | `GET /fapi/v3/account` | 无 | 核对 `availableBalance`、`totalWalletBalance`、`totalUnrealizedProfit`、`assets[]` 和 `positions[]`。账户权益 `totalMarginBalance` 已含浮盈，不要重复累加。 |
 | `GET /fapi/v3/positionRisk` | 推荐传 `symbol` | 按 `positionSide` 分别读取 `positionAmt`、`entryPrice`、`markPrice`、`unRealizedProfit`。仓量换算到整张时取绝对值，方向单独保留。 |
 | `GET /fapi/v1/openOrders` | 推荐传 `symbol` | 返回当前委托数组。内部报价只处理普通单，筛掉条件单并核对订单归属。 |
@@ -129,7 +130,21 @@ X-MBX-APIKEY: <key>
 
 - **个人流**用 `X-MBX-APIKEY` 和获准出口 IP 请求 `POST /fapi/v1/listenKey`，无需签名，取返回的 `listenKey` 连接 `wss://ws.coinx.one/futures-user/ws/<listenKey>`。有效期 60 分钟，提前用同一路径 `PUT` 续期，结束用 `DELETE` 关闭。账户冻结、会话撤销或收到 `listenKeyExpired` 时停止依赖旧流。重连后重查挂单、持仓和账户。
 - **成交量**以 `ORDER_TRADE_UPDATE` 的 `o.i` 定位订单，`o.X` 为状态，`o.z` 为累计成交基础币量，`o.l` 为本次增量。按合约和订单维护已确认累计量，只累加正差，重复或乱序事件不能重复计量。当前普通委托事件的 `o.t` 可能为 0，`o.m` 也不能可靠归因做市身份。
-- **成交笔数**应按逐笔成交记录去重。公开成交代表整个市场，不能归因给单个机器人。报单受理数、委托更新次数和实际成交笔数分别统计。当前 FAPI 不提供合约 `userTrades`，需要账户逐笔归因时由平台提供授权对账结果。
+- **成交笔数**应按逐笔成交记录去重。公开成交代表整个市场，不能归因给单个机器人。报单受理数、委托更新次数和实际成交笔数分别统计。账户逐笔归因用 `GET /fapi/v1/userTrades`（2026-12-17 起，合约网关 `0.8.53`）。
+
+`userTrades` 的用法：
+
+- 不带 `fromId` 时按时间窗取最近的 `limit` 笔，时间窗规则同 `allOrders`：默认最近 7 天，`startTime` 与 `endTime` 相隔超过 7 天返回 `-1127`。带 `fromId` 时从该成交 ID（含）起升序返回，不受时间窗限制，用上一页最后一笔的 `id + 1` 翻页。
+- `orderId` 只返回该委托的成交。
+- 每行字段：`symbol`、`id`（成交 ID）、`orderId`、`clientOrderId`（下单时没传为空字符串）、`side`、`positionSide`、`price`、`qty`（基础币数量，已乘合约乘数）、`quoteQty`（`price × qty`）、`commission`（本方这一笔付的手续费）、`commissionAsset`、`time`（毫秒，精度到秒）、`buyer`、`maker`。`realizedPnl` 固定为 null，已实现盈亏仍以账户和持仓接口为准。
+- 同一账户的两张委托互相成交时返回两行，`id` 相同，`side` 一买一卖。按 `id + side` 去重。
+- `orderId` 是 19 位整数，按 JSON 数字返回。用双精度解析的客户端要改用能保留 64 位整数的解析方式。
+
+线上实测样本（2026-12-17，内部做市账户，BTCUSDT）：
+
+```json
+{"symbol":"BTCUSDT","id":363473,"orderId":3597166484859600896,"clientOrderId":"","side":"SELL","positionSide":"SHORT","price":"47383","qty":"0.001","quoteQty":"47.383","commission":"0.01184575","commissionAsset":"USDT","realizedPnl":null,"time":1797040246000,"buyer":false,"maker":true}
+```
 
 ## 6. 限流和故障处置
 
