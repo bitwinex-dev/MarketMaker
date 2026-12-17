@@ -28,6 +28,7 @@ curl -fsS 'https://api.coinx.one/fapi/v1/depth?symbol=BTCUSDT&limit=5'
 | 复现现货余额、挂单、撤单和回查 | [内部现货接口](docs/spot.md) · 经典表单签名 |
 | 复现永续持仓、批量单、按 ID 撤余单 | [内部永续接口](docs/perpetual.md) · HMAC 查询串签名 |
 | 在同一做市专户的现货与永续间划转 USDT | [资金划转、原单查询与幂等](docs/transfer.md) · [离线签名示例](examples/transfer_signing.py) |
+| 测试期按指定价格打出一笔成交（上线前关闭） | [直接成交（测试期工具）](docs/direct-trade.md) |
 | 订阅行情、重建盘口、区分成交和委托 | [行情与数量换算](docs/market-data.md) · [公开样本](data/public-btc-2026-12-15.json) |
 | 查配置字段、默认值、覆盖顺序与生效条件 | [70 个可调参数和 5 个只读字段](docs/parameters.md) |
 | 团队另行申请外部接入、批量订单、断线撤单 | [专用做市网关](docs/gateway.md) · [COINX 交易 API 站](https://coinx.one/api-docs/) |
