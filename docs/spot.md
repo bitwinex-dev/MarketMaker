@@ -1,6 +1,6 @@
 # 现货做市接口
 
-内部机器人通过指数服务取交易对和参考价，通过经典现货 API 管理本账户委托。下文依据 2026-12-15 运行版本和调用双方的实现核对，涉及做市程序 `0.1.6`、User API `0.1.81` 和指数服务 `0.5.15`。**2026-12-17 起（User API `0.1.81`）新增客户端订单号、有效方式和真实委托总数，见第 3 节，已在线上实测。**示例为离线合成数据，未用真实账户下单。
+内部机器人通过指数服务取交易对和参考价，通过经典现货 API 管理本账户委托。下文依据 2026-12-15 运行版本和调用双方的实现核对，涉及做市程序 `0.1.6`、User API `0.1.80` 和指数服务 `0.5.15`。2026-12-17 的 User API 已更新至 `0.1.84`，见第 3 节。示例为离线合成数据，未用真实账户下单。
 
 **访问范围**　公开阅读不授予交易权限。下文的 `{INDEX}` 和 `{SPOT}` 由平台在受控环境单独提供，后者已含 `/exchange-open-api` 前缀。不要拼到公网域名。外部做市网关、公开交易 API v3 各有独立接入规范，签名不可复用，API Key 可用范围以实际授权为准。
 
@@ -33,7 +33,7 @@ curl -fsS 'https://api.coinx.one/api/v3/depth?symbol=BTCUSDT&limit=5'
 
 ## 2. 经典现货签名
 
-以下五个接口均需要已授权的 API Key 和获准的调用来源，GET 使用查询串，POST 使用 `application/x-www-form-urlencoded`。请求附加 `api_key`、`time` 和 `sign`。时间取 Unix 毫秒整数字符串，服务端接受范围为当前时间前 60 秒至后 5 秒。各字段只传一次。
+以下接口均需要已授权的 API Key 和获准的调用来源，GET 使用查询串，POST 使用 `application/x-www-form-urlencoded`。请求附加 `api_key`、`time` 和 `sign`。时间取 Unix 毫秒整数字符串，服务端接受范围为当前时间前 60 秒至后 5 秒。各字段只传一次。
 
 1. 只传该接口声明的参数。剔除 `sign` 和空值，将剩余字段按键名升序排列，区分大小写。
 2. 逐项拼接原始键名和值，不加分隔符，末尾追加 Secret。取 UTF-8 内容的 MD5 小写十六进制摘要作为 `sign`。这是现有兼容协议，仅用于受控接入。
@@ -54,7 +54,7 @@ MD5 = c43845929bd0a671492037f595928464
 | --- | --- | --- | ---: |
 | `GET /api/user/account` | 无 | `data.coin_list[]`，按币种读可用及冻结 | 1 |
 | `GET /api/v2/new_order` | `symbol` 必填，`page`、`pageSize` 为可选正整数，每页最多 1000 条 | `data.resultList`，按订单 ID 倒序，每行带 `client_order_id`；`data.count` 为该交易对当前委托总数 | 3 |
-| `POST /api/create_order` | `symbol`、`side`、`type`、`volume`，限价必填 `price`；可选 `clientOrderId`、`timeInForce` | `data.order_id` 为整数，仅表示受理；`data.client_order_id` 为所传客户端订单号，未传为 null | 1 |
+| `POST /api/create_order` | `symbol`、`side`、`type`、`volume`，限价必填 `price`；可选 `clientOrderId`、`timeInForce`、`postOnly` | `data.order_id` 为整数，仅表示受理；`data.client_order_id` 为所传客户端订单号，未传为 null | 1 |
 | `POST /api/cancel_order` | `symbol` 必填；`order_id` 与 `client_order_id` 二选一，同时传被拒 | `data: null`，需回查 | 1 |
 | `POST /api/cancel_order_all` | `symbol` 必填 | `data: null`，需逐笔核对 | 1 |
 
@@ -95,7 +95,7 @@ symbol=btcusdt&client_order_id=mm-btc-001
 2. 新单受理示例为 `{"code":"0","msg":"suc","data":{"order_id":70001,"client_order_id":"mm-btc-001"},"message":null}`，未传客户端订单号时 `client_order_id` 为 null。提交前在本地登记报价意图，返回后关联 `symbol + order_id`。不要将受理数、内部计数 `trades` 或盘口变化当作实成交笔数。
 3. 单撤必须传原交易对，加服务端订单号或客户端订单号其中一个。收到成功后继续观察待撤与部分成交，核对最终成交量和释放余额。禁止在旧委托状态未知时提交会与其交叉的新报价。
 4. 全撤针对该账户该交易对，不能限定某个策略。一次按 ID 倒序选择最多 2,000 笔状态 0、1、3 的订单，成功回执不保证每笔都撤掉。共享账户不要用全撤替代按 ID 撤单。
-5. 这五个接口中没有历史订单或成交明细。若另获同一账户的公开交易 API 读权限，可用 v3 独立鉴权查询 `GET /api/v3/order?symbol=BTCUSDT&orderId=70001`、`GET /api/v3/myTrades?symbol=BTCUSDT&orderId=70001`（签名参数略），并核对用户数据流 `executionReport`。只有经典接口权限时，未知结果交平台查成交与账本，保持暂停，不能盲目重发。
+5. 上述接口中没有历史订单或成交明细。若另获同一账户的公开交易 API 读权限，可用 v3 独立鉴权查询 `GET /api/v3/order?symbol=BTCUSDT&orderId=70001`、`GET /api/v3/myTrades?symbol=BTCUSDT&orderId=70001`（签名参数略），并核对用户数据流 `executionReport`。只有经典接口权限时，未知结果交平台查成交与账本，保持暂停，不能盲目重发。
 
 ### 客户端订单号与有效方式（2026-12-17 起）
 
@@ -123,7 +123,7 @@ symbol=btcusdt&client_order_id=mm-btc-001
 - **数量**　实际挂出的是新总量减去旧单已成交的部分；新总量不大于已成交量时被拒。
 - **只能改未结束的限价单**　已成交、已撤销或不存在的单返回业务码 `2`（`only a resting limit order can be amended`）或 `22`。
 - **只挂单改完仍是只挂单。**
-- **失败时的状态**　校验不过或旧单撤不掉：原单不变。旧单已撤、新单被拒（少见，例如这一瞬间余额被别的单占用）：返回业务码 `-2022`，消息里写明旧单已撤，这时账户上两张单都没有，需要重新下单。
+- **失败时的状态**　校验不过或旧单撤不掉：原单不变。旧单已撤、新单被拒（少见，例如这一瞬间余额被别的单占用）：返回业务码 `-2022`，消息里写明旧单已撤，应先按旧单 ID、新客户端订单号和成交回报核对。若发生超时、断连或返回内部错误，新单可能已受理，即使外层返回 `-2022`，也不要直接重发。
 
 线上实测（2026-12-17，BTC/USDT，内部做市账户）：改单（按订单号、按客户端订单号，改价、改量）、只挂单挂得住、会吃单的只挂单被整单撤销、带客户端订单号下单、重复号被拒、按客户端订单号撤单、`IOC` 远离市价的限价单自动离场、`pageSize=5000` 只返回一页、`count` 等于实际委托数，结果均符合上文。
 

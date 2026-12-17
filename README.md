@@ -4,7 +4,11 @@ COINX 现货与 USDT 永续做市团队的公开协作仓库。用于核对接�
 
 **2026-12-15 核对结果**　当前内部机器人 0.1.6 使用经典现货 Open API 和永续 FAPI。做市参数版本 28。运行状态中有 9 个现货、6 个永续市场在双边报价。BTC 永续在本次 15 分钟样本中未观察到新成交，详情见[运行数据](docs/runtime.md)。
 
-**2026-12-17 接口更新**　按做市团队提出的需求上线，都已在线上实测：现货当前委托每页最多 1000 条且 `count` 为真实总数；现货下单可带 `clientOrderId`、`timeInForce` 和只挂单 `postOnly`；现货可按 `client_order_id` 撤单；现货改单 `POST /api/amend_order`；永续改单 `PUT /fapi/v1/order`；永续本方成交 `GET /fapi/v1/userTrades`。改单是「撤旧单、挂新单」，新单有新的订单号。用法见[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 4、5 节。还没有的：冰山单。
+**2026-12-17 接口更新**　现货当前委托每页最多 1000 笔，`count` 返回当时的总数。下单可传 `clientOrderId`、`timeInForce` 和 `postOnly`，撤单支持 `client_order_id`。现货 `POST /api/amend_order` 和永续 `PUT /fapi/v1/order` 都会撤旧单、挂新单，新单有独立订单号。永续本方成交使用 `GET /fapi/v1/userTrades`。
+
+可查阅[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 4、5 节的实测样本。FOK、改单半成功等边界场景未在线上复现。线上暂不支持原生冰山单，请勿带 `icebergQty` 发送整单，可能暴露总量。
+
+**团队接入**　拿到专用测试 Key 后，请从白名单出口运行[只读自检](docs/team-check.md)。无需向平台提供服务器登录权限。不要把密钥、签名、余额或真实订单贴进本仓库。
 
 ## 五分钟开始
 
