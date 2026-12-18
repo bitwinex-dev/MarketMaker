@@ -6,7 +6,7 @@ COINX 现货与 USDT 永续做市团队的公开协作仓库。用于核对接�
 
 **2026-12-17 接口更新**　现货当前委托每页最多 1000 笔，`count` 返回当时的总数。下单可传 `clientOrderId`、`timeInForce` 和 `postOnly`，撤单支持 `client_order_id`。现货 `POST /api/amend_order` 和永续 `PUT /fapi/v1/order` 都会撤旧单、挂新单，新单有独立订单号。永续本方成交使用 `GET /fapi/v1/userTrades`。
 
-可查阅[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 4、5 节的实测样本。FOK、改单半成功等边界场景未在线上复现。线上暂不支持原生冰山单，请勿带 `icebergQty` 发送整单，可能暴露总量。
+可查阅[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 4、5 节的实测样本。FOK、改单半成功等边界场景未在线上复现。冰山单由网关分片执行（不是撮合内的原生冰山单），用法和限制见[冰山单](docs/iceberg.md)。
 
 **团队接入**　拿到专用测试 Key 后，请从白名单出口运行[只读自检](docs/team-check.md)。无需向平台提供服务器登录权限。不要把密钥、签名、余额或真实订单贴进本仓库。
 
@@ -28,6 +28,7 @@ curl -fsS 'https://api.coinx.one/fapi/v1/depth?symbol=BTCUSDT&limit=5'
 | 复现现货余额、挂单、撤单和回查 | [内部现货接口](docs/spot.md) · 经典表单签名 |
 | 复现永续持仓、批量单、按 ID 撤余单 | [内部永续接口](docs/perpetual.md) · HMAC 查询串签名 |
 | 在同一做市专户的现货与永续间划转 USDT | [资金划转、原单查询与幂等](docs/transfer.md) · [离线签名示例](examples/transfer_signing.py) |
+| 冰山单（现货和永续，网关分片执行） | [冰山单](docs/iceberg.md) |
 | 测试期按指定价格打出一笔成交（上线前关闭） | [直接成交（测试期工具）](docs/direct-trade.md) |
 | 订阅行情、重建盘口、区分成交和委托 | [行情与数量换算](docs/market-data.md) · [公开样本](data/public-btc-2026-12-15.json) |
 | 查配置字段、默认值、覆盖顺序与生效条件 | [70 个可调参数和 5 个只读字段](docs/parameters.md) |
