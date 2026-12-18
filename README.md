@@ -6,6 +6,8 @@ COINX 现货与 USDT 永续做市团队的公开协作仓库。用于核对接�
 
 **2026-12-17 接口更新**　现货当前委托每页最多 1000 笔，`count` 返回当时的总数。下单可传 `clientOrderId`、`timeInForce` 和 `postOnly`，撤单支持 `client_order_id`。现货 `POST /api/amend_order` 和永续 `PUT /fapi/v1/order` 都会撤旧单、挂新单，新单有独立订单号。永续本方成交使用 `GET /fapi/v1/userTrades`。
 
+**2026-12-18 改单保持同一订单号**　登记在做市改单白名单里的账户，现货 `POST /api/amend_order` 和永续 `PUT /fapi/v1/order` 改为原位改单：订单号不变，撮合一步完成改价改量，失败则原单不变（`-2023`）。名单外的账户仍是撤旧单、挂新单。
+
 可查阅[现货](docs/spot.md)第 3 节和[永续](docs/perpetual.md)第 4、5 节的实测样本。FOK、改单半成功等边界场景未在线上复现。冰山单由网关分片执行（不是撮合内的原生冰山单），用法和限制见[冰山单](docs/iceberg.md)。
 
 **团队接入**　拿到专用测试 Key 后，请从白名单出口运行[只读自检](docs/team-check.md)。无需向平台提供服务器登录权限。不要把密钥、签名、余额或真实订单贴进本仓库。
