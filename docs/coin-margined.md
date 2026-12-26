@@ -45,7 +45,7 @@
 | `POST /dapi/v1/order` | 下限价单。必填 `symbol`、`side`、`positionSide`、`type=LIMIT`、`timeInForce`、`quantity`（张）、`price`；可带 `newClientOrderId` |
 | `DELETE /dapi/v1/order` | 撤单，`orderId` 或 `origClientOrderId` |
 | `GET /dapi/v1/order`、`/openOrders`、`/allOrders` | 委托查询。`origQty`、`executedQty` 是张，`cumBase` 是已成交部分的 BTC 价值，没有 `cumQuote` |
-| `GET /dapi/v1/userTrades` | 本人成交：`qty` 张、`baseQty` BTC，`commission` 和 `realizedPnl` 是 BTC |
+| `GET /dapi/v1/userTrades` | 本人成交：`qty` 张、`baseQty` BTC，`commission` 是 BTC。`realizedPnl` 为空（和 `/fapi/v1/userTrades` 一样），已实现盈亏看 `income` 的 `REALIZED_PNL` |
 | `GET /dapi/v1/positionRisk` | 持仓：`positionAmt` 是带符号的张数（空仓为负），金额都是 BTC |
 | `GET /dapi/v1/account`、`/balance` | BTC 保证金账户 |
 | `POST /dapi/v1/leverage` | 调整杠杆 |
