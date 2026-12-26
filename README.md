@@ -30,6 +30,7 @@ curl -fsS 'https://api.coinx.one/fapi/v1/depth?symbol=BTCUSDT&limit=5'
 | 复现现货余额、挂单、撤单和回查 | [内部现货接口](docs/spot.md) · 经典表单签名 |
 | 复现永续持仓、批量单、按 ID 撤余单 | [内部永续接口](docs/perpetual.md) · HMAC 查询串签名 |
 | 在同一做市专户的现货与永续间划转 USDT | [资金划转、原单查询与幂等](docs/transfer.md) · [离线签名示例](examples/transfer_signing.py) |
+| 币本位永续 `BTCUSD_PERP`（BTC 保证金，按张下单，`/dapi/v1`） | [币本位永续](docs/coin-margined.md) |
 | 冰山单（现货和永续，网关分片执行） | [冰山单](docs/iceberg.md) |
 | 测试期按指定价格打出一笔成交（上线前关闭） | [直接成交（测试期工具）](docs/direct-trade.md) |
 | 资金费周期和费率、闭市开市、强制减仓（ADL）、全市场持仓和标签 | [风控接口](docs/risk.md) |
